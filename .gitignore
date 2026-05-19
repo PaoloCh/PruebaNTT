@@ -1,0 +1,22 @@
+# Visual Studio / VS Code temporales
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Compilación de .NET (Binarios)
+bin/
+obj/
+
+# Dependencias de Angular / Node
+node_modules/
+.angular/
+dist/
+.tmp/
+
+# Archivos del sistema local
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
