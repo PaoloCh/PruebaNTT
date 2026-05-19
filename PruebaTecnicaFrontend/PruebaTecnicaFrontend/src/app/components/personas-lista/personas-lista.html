@@ -1,0 +1,58 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="logo-area">
+      <h1>NTT DATA <span class="badge">Salesforce Bootcamp</span></h1>
+    </div>
+    <p class="subtitle">Prueba Técnica: Consumo de API RESTful</p>
+    <button (click)="cargarPersonas()" class="btn-refresh" [disabled]="cargando">
+      <span *ngIf="!cargando">🔄 Actualizar Registros</span>
+      <span *ngIf="cargando">Procesando...</span>
+    </button>
+  </header>
+
+  <div *ngIf="cargando" class="spinner-container">
+    <div class="spinner"></div>
+    <p>Solicitando datos seguros al Back-end...</p>
+  </div>
+
+  <div *ngIf="error" class="error-box">
+    <p>⚠️ {{ error }}</p>
+    <small>Asegúrate de tener el Backend de .NET corriendo y con los CORS habilitados.</small>
+  </div>
+
+  <main *ngIf="!cargando && !error" class="cards-grid">
+    <article class="user-card" *ngFor="let persona of personas">
+      
+      <div class="card-top-decoration"></div>
+      
+      <div class="avatar-container">
+        <img [src]="persona.fotografia" [alt]="persona.nombre" class="user-avatar">
+      </div>
+
+      <div class="card-content">
+        <h2 class="user-name">{{ persona.nombre }}</h2>
+        <span class="user-gender" [ngClass]="{'gender-f': persona.genero === 'Femenino', 'gender-m': persona.genero === 'Masculino'}">
+          {{ persona.genero }}
+        </span>
+
+        <div class="info-divider"></div>
+
+        <div class="info-item">
+          <span class="info-label">📅 Fecha de Nacimiento</span>
+          <span class="info-value">{{ persona.fechaNacimiento }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">✉️ Correo Electrónico</span>
+          <span class="info-value email-text" [title]="persona.correoElectronico">{{ persona.correoElectronico }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">📍 Ubicación</span>
+          <span class="info-value location-text">{{ persona.ubicacion }}</span>
+        </div>
+      </div>
+
+    </article>
+  </main>
+</div>
